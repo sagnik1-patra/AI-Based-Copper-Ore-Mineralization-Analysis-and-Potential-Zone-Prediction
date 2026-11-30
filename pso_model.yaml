@@ -1,0 +1,88 @@
+project:
+  name: AI-Based Copper Ore Mineralization Analysis and Potential Zone Prediction
+  algorithm: Particle Swarm Optimization
+  problem_type: Multiclass Classification
+  random_seed: 42
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Copper Ore Mineralization Analysis and Potential
+    Zone Prediction\Copper_Ore.xls
+  total_samples: 99
+  training_samples: 59
+  validation_samples: 20
+  testing_samples: 20
+  target: HOSTROCK_CATEGORY
+  class_names:
+  - CARBONATE_ROCK
+  - IGNEOUS_ROCK
+  - METAMORPHIC_ROCK
+  - OTHER_ROCK
+  input_features:
+  - STATE
+  - FORMATION
+  - LATITUDE_DECIMAL
+  - LONGITUDE_DECIMAL
+pso_configuration:
+  swarm_size: 20
+  iterations: 25
+  maximum_inertia: 0.9
+  minimum_inertia: 0.4
+  cognitive_coefficient: 1.5
+  social_coefficient: 1.5
+  velocity_limit: 0.25
+  feature_penalty: 0.02
+  particle_dimensions: 56
+  fitness_function: Validation Macro F1 minus feature penalty
+  best_fitness: 0.995686274509804
+  original_features: 51
+  selected_features: 11
+  feature_reduction_percent: 78.43137254901961
+  selected_feature_names:
+  - numerical__LATITUDE_DECIMAL
+  - categorical__STATE_HIMACHAL PRADESH
+  - categorical__FORMATION_BHILWARA SGP.
+  - categorical__FORMATION_CHOTANAGPUR GNEISSES
+  - categorical__FORMATION_CLOSEPET GRANITE EQV
+  - categorical__FORMATION_CUMBUM(NALLAMALAI)
+  - categorical__FORMATION_EASTERN GHAT SGP.
+  - categorical__FORMATION_NAGA OPHIOLITE
+  - categorical__FORMATION_SAKOLI GP.
+  - categorical__FORMATION_SARGUR GP.
+  - categorical__FORMATION_SINGHBHUM GP.
+random_forest:
+  optimized_parameters:
+    n_estimators: 95
+    max_depth: 24
+    min_samples_split: 12
+    min_samples_leaf: 1
+    max_features: 0.4197
+  metrics:
+    Model: PSO Random Forest
+    Accuracy: 0.85
+    Precision: 0.85
+    Recall: 0.85
+    F1_Score: 0.8333333333333334
+    Macro_F1: 0.5666666666666667
+artificial_neural_network:
+  input_dimension: 11
+  hidden_layers:
+  - 128
+  - 64
+  - 32
+  optimizer: Adam
+  learning_rate: 0.001
+  maximum_epochs: 150
+  completed_epochs: 150
+  metrics:
+    Model: PSO ANN
+    Accuracy: 0.75
+    Precision: 0.5921052631578948
+    Recall: 0.75
+    F1_Score: 0.6617647058823529
+    Macro_F1: 0.22058823529411764
+limitations:
+- PSO optimizes Random Forest hyperparameters and feature selection.
+- ANN uses PSO-selected features with a fixed architecture.
+- Predictions represent geological host-rock categories.
+- Spatial generalization requires geographical validation.
+- Undiscovered copper occurrence probability cannot be established from known deposits
+  alone.

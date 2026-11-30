@@ -1,0 +1,87 @@
+project:
+  name: AI-Based Copper Ore Mineralization Analysis and Potential Zone Prediction
+  version: '1.0'
+  domain: Geology and Mineral Exploration
+  problem_type: Multiclass Classification
+  prediction_target: HOSTROCK_CATEGORY
+  random_seed: 42
+dataset:
+  file: C:\Users\sagni\Downloads\AI-Based Copper Ore Mineralization Analysis and Potential
+    Zone Prediction\Copper_Ore.xls
+  total_samples: 99
+  training_samples: 59
+  validation_samples: 20
+  testing_samples: 20
+  input_features:
+  - STATE
+  - FORMATION
+  - LATITUDE_DECIMAL
+  - LONGITUDE_DECIMAL
+  numeric_features:
+  - LATITUDE_DECIMAL
+  - LONGITUDE_DECIMAL
+  categorical_features:
+  - STATE
+  - FORMATION
+  target_column: HOSTROCK_CATEGORY
+  number_of_classes: 4
+  class_names:
+  - CARBONATE_ROCK
+  - IGNEOUS_ROCK
+  - METAMORPHIC_ROCK
+  - OTHER_ROCK
+  excluded_rare_classes:
+    QUARTZ_VEIN: 3
+    SEDIMENTARY_ROCK: 1
+  class_distribution:
+    METAMORPHIC_ROCK: 73
+    CARBONATE_ROCK: 11
+    IGNEOUS_ROCK: 9
+    OTHER_ROCK: 6
+random_forest:
+  n_estimators: 300
+  max_depth: 15
+  min_samples_split: 4
+  min_samples_leaf: 2
+  class_weight: balanced
+  metrics:
+    accuracy: 0.7
+    precision: 0.7741666666666667
+    recall: 0.7
+    f1_score: 0.7196825396825396
+    macro_f1_score: 0.4751322751322752
+artificial_neural_network:
+  input_dimension: 51
+  hidden_layers:
+  - 128
+  - 64
+  - 32
+  output_dimension: 4
+  activation: relu
+  output_activation: softmax
+  optimizer: Adam
+  learning_rate: 0.001
+  maximum_epochs: 150
+  completed_epochs: 145
+  loss_function: sparse_categorical_crossentropy
+  metrics:
+    accuracy: 0.75
+    precision: 0.6895833333333333
+    recall: 0.75
+    f1_score: 0.7174193548387098
+    macro_f1_score: 0.3258064516129032
+limitations:
+- The dataset contains known copper occurrences.
+- The model predicts host-rock categories, not the probability of undiscovered copper
+  deposits.
+- Host-rock categories are generated using keyword-based geological rules.
+- Random splitting does not establish generalization to unexplored geographical regions.
+output_files:
+  h5: C:\Users\sagni\Downloads\AI-Based Copper Ore Mineralization Analysis and Potential
+    Zone Prediction\model.h5
+  pkl: C:\Users\sagni\Downloads\AI-Based Copper Ore Mineralization Analysis and Potential
+    Zone Prediction\model.pkl
+  yaml: C:\Users\sagni\Downloads\AI-Based Copper Ore Mineralization Analysis and Potential
+    Zone Prediction\model.yaml
+  json: C:\Users\sagni\Downloads\AI-Based Copper Ore Mineralization Analysis and Potential
+    Zone Prediction\model.json

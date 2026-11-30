@@ -1,0 +1,89 @@
+project:
+  name: AI-Based Copper Ore Mineralization Analysis and Potential Zone Prediction
+  algorithm: Artificial Immune System
+  optimization_method: Clonal Selection Algorithm
+  problem_type: Multiclass Classification
+  random_seed: 42
+dataset:
+  path: C:\Users\sagni\Downloads\AI-Based Copper Ore Mineralization Analysis and Potential
+    Zone Prediction\Copper_Ore.xls
+  total_samples: 99
+  training_samples: 59
+  validation_samples: 20
+  testing_samples: 20
+  target: HOSTROCK_CATEGORY
+  class_names:
+  - CARBONATE_ROCK
+  - IGNEOUS_ROCK
+  - METAMORPHIC_ROCK
+  - OTHER_ROCK
+ais_configuration:
+  population_size: 15
+  generations: 20
+  selected_antibodies: 5
+  clones_per_antibody: 4
+  random_replacements: 3
+  feature_penalty: 0.02
+  fitness_function: Validation Macro F1 minus feature penalty
+  best_fitness: 0.9921568627450981
+  original_features: 51
+  selected_features: 20
+  feature_reduction_percent: 60.7843137254902
+  selected_feature_names:
+  - numerical__LATITUDE_DECIMAL
+  - categorical__STATE_ODISHA
+  - categorical__FORMATION_ALWAR GP.
+  - categorical__FORMATION_ASKOT / BAIJNATH CRYSTALLINE
+  - categorical__FORMATION_BABABUDAN (DHARWAR)
+  - categorical__FORMATION_BHILWARA SGP.
+  - categorical__FORMATION_CUMBUM(NALLAMALAI GP)
+  - categorical__FORMATION_DALING GP.
+  - categorical__FORMATION_DARJEELING GP.
+  - categorical__FORMATION_DELHI GP.
+  - categorical__FORMATION_DELHI SGP
+  - categorical__FORMATION_DHARWAR SGP.
+  - categorical__FORMATION_GARHWAL GP.
+  - categorical__FORMATION_GRANITE
+  - categorical__FORMATION_KUMBALGARH GP.
+  - categorical__FORMATION_KUMBHALGARH GP.
+  - categorical__FORMATION_LARJI FM..
+  - categorical__FORMATION_NAGA OPHIOLITE
+  - categorical__FORMATION_SARGUR GP.
+  - categorical__FORMATION_UPPER AJABGARH
+random_forest:
+  optimized_parameters:
+    n_estimators: 196
+    max_depth: 12
+    min_samples_split: 12
+    min_samples_leaf: 2
+    max_features: 0.58332563470035
+  metrics:
+    Model: AIS Random Forest
+    Accuracy: 0.75
+    Precision: 0.7
+    Recall: 0.75
+    F1_Score: 0.7166666666666667
+    Macro_F1: 0.3833333333333333
+artificial_neural_network:
+  input_dimension: 20
+  hidden_layers:
+  - 128
+  - 64
+  - 32
+  optimizer: Adam
+  learning_rate: 0.001
+  maximum_epochs: 150
+  completed_epochs: 133
+  metrics:
+    Model: AIS ANN
+    Accuracy: 0.75
+    Precision: 0.5921052631578948
+    Recall: 0.75
+    F1_Score: 0.6617647058823529
+    Macro_F1: 0.22058823529411764
+limitations:
+- AIS optimizes Random Forest parameters and feature selection.
+- ANN uses AIS-selected features but its architecture is fixed.
+- Predictions represent host-rock categories.
+- Dataset does not establish undiscovered copper occurrence probability.
+- Spatial generalization requires geographical validation.
