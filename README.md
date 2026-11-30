@@ -1,4 +1,4 @@
-# AI-Based Copper Ore Mineralization Analysis and Potential Zone Prediction   
+# AI-Based Copper Ore Mineralization Analysis and Potential Zone Prediction    
 
 ![Python](https://img.shields.io/badge/Python-3.10+-blue)
 ![Machine Learning](https://img.shields.io/badge/Machine%20Learning-Random%20Forest-green)
